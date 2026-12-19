@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}</title>
+    <meta name="description" content="{{ with .Params.description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+    <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} — Neurg{{ end }}">
+    <meta property="og:description" content="{{ with .Params.description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ .Permalink }}">
+    <link rel="icon" href="/logo.svg" type="image/svg+xml">
+    {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Direkt zum Inhalt springen</a>
+
+{{ $repo := .Site.Params.githubRepo }}
+{{ $signal := .Site.Params.signalGroup }}
+{{ $playground := .Site.Params.playgroundUrl }}
+{{ $ver := .Site.Params.themeVersion }}
+
+<header class="site-nav">
+    <div class="container nav-inner">
+        <a href="/" class="logo"><img src="/logo.svg" alt="" class="logo-img" width="32" height="32"><span>neurg</span></a>
+
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menü öffnen">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+            <span class="nav-toggle-label">Menü</span>
+        </button>
+
+        <nav id="primary-nav" class="nav-menu" aria-label="Hauptnavigation">
+            <ul class="nav-links">
+                <li><a href="/#ebenen">Alle Ebenen</a></li>
+                <li><a href="/#so-gehts">So geht&rsquo;s</a></li>
+                <li><a href="/#funktionen">Funktionen</a></li>
+                <li><a href="/handbuch/"{{ if eq .Section "handbuch" }} aria-current="page"{{ end }}>Handbuch</a></li>
+                <li><a href="/#austausch">Hilfe &amp; Austausch</a></li>
+                <li><a href="{{ $playground }}" class="nav-pill" target="_blank" rel="noopener noreferrer">Live testen</a></li>
+                <li><a href="{{ $repo }}/releases/latest" class="nav-pill nav-pill--outline" target="_blank" rel="noopener noreferrer">Download</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="main-content">
+    {{ block "main" . }}{{ end }}
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div class="footer-left">
+            <p class="footer-brand">neurg</p>
+            <p class="footer-credit">Kostenloses Open-Source-Theme für Grüne Verbände auf allen Ebenen &middot; Lizenz: GPLv2+</p>
+        </div>
+        <div class="footer-right">
+            <a href="/handbuch/">Handbuch</a>
+            <a href="{{ $playground }}" target="_blank" rel="noopener noreferrer">Im Browser testen</a>
+            <a href="{{ $signal }}" target="_blank" rel="noopener noreferrer">Signal-Gruppe</a>
+            <a href="{{ $repo }}/releases" target="_blank" rel="noopener noreferrer">Download (v{{ $ver }})</a>
+            <a href="{{ $repo }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+(function() {
+    var toggle = document.getElementById('nav-toggle');
+    var nav = document.getElementById('primary-nav');
+    if (!toggle || !nav) return;
+
+    function setOpen(open) {
+        nav.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    }
+
+    toggle.addEventListener('click', function() {
+        setOpen(!nav.classList.contains('is-open'));
+    });
+
+    nav.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() { setOpen(false); });
+    });
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+            setOpen(false);
+            toggle.focus();
+        }
+    });
+})();
+</script>
+</body>
+</html>

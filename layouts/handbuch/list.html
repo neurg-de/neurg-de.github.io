@@ -1,0 +1,51 @@
+{{ define "main" }}
+<section class="handbuch-hero">
+    <div class="container">
+        <p class="hero-kicker">Online-Handbuch</p>
+        <h1>Einfach erklärt: Eure Website mit Neurg</h1>
+        <p class="handbuch-lead">Alle Schritte in verständlichem Deutsch &mdash; ohne Vorwissen, ohne Programmieren. Tippe einfach ein Stichwort ein oder wähle ein Thema aus.</p>
+
+        <div class="handbuch-search-wrap">
+            <label for="handbuch-search" class="sr-only">Im Handbuch suchen</label>
+            <input type="search" id="handbuch-search" class="handbuch-search" placeholder="Wonach suchst du? z. B. Termin, Foto, Untergliederung, Passwort, Impressum …" autocomplete="off">
+        </div>
+    </div>
+</section>
+
+<section class="handbuch-index">
+    <div class="container">
+        <div class="handbuch-grid" id="handbuch-cards">
+            {{ range .Pages.ByWeight }}
+            <a href="{{ .RelPermalink }}" class="handbuch-card" data-search="{{ lower .Title }} {{ lower (.Params.summary | default .Summary) }} {{ lower (delimit (.Params.keywords | default slice) " ") }}">
+                <span class="handbuch-card-step">Kapitel {{ .Weight }}</span>
+                <h2>{{ .Title }}</h2>
+                <p>{{ .Params.summary | default .Description }}</p>
+                <span class="handbuch-card-more">Lesen &rarr;</span>
+            </a>
+            {{ end }}
+        </div>
+        <p id="handbuch-no-results" class="handbuch-empty" hidden>Kein Kapitel gefunden. Versuche ein anderes Wort (z.&nbsp;B. „Termin“, „Karte“, „Menü“ oder „Zugang“) oder frag in unserer <a href="{{ .Site.Params.signalGroup }}" target="_blank" rel="noopener noreferrer">Signal-Gruppe</a>.</p>
+    </div>
+</section>
+
+<script>
+(function() {
+    var input = document.getElementById('handbuch-search');
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#handbuch-cards .handbuch-card'));
+    var empty = document.getElementById('handbuch-no-results');
+    if (!input || !cards.length) return;
+
+    input.addEventListener('input', function() {
+        var q = input.value.toLowerCase().trim();
+        var visible = 0;
+        cards.forEach(function(card) {
+            var hay = card.getAttribute('data-search') || '';
+            var match = !q || hay.indexOf(q) !== -1;
+            card.hidden = !match;
+            if (match) visible++;
+        });
+        if (empty) empty.hidden = visible > 0;
+    });
+})();
+</script>
+{{ end }}

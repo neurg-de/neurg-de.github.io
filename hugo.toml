@@ -1,11 +1,28 @@
 baseURL = "https://neurg.de/"
-languageCode = "de"
+defaultContentLanguage = "de"
 title = "Neurg — Das WordPress-Theme für Grüne Verbände"
+disableKinds = ["taxonomy", "term"]
+
+[languages]
+  [languages.de]
+    label = "Deutsch"
+    locale = "de-DE"
+    weight = 1
 
 [params]
-  description = "Ein WordPress-Theme für Grüne Verbände und ihre Untergliederungen. Zwei konfigurierbare Ebenen, eigene Bereiche und gemeinsame Verwaltung. Kostenlos und Open Source."
+  description = "Ein kostenloses, DSGVO-konformes WordPress-Theme für Grüne Verbände auf allen Ebenen – vom Ortsverband bis zum Bundesverband, mit beliebig vielen Untergliederungen und ganz ohne Technik-Vorwissen."
+  themeVersion = "0.12.0"
   githubRepo = "https://github.com/neurg-de/kreisverband"
   signalGroup = "https://signal.group/#CjQKIEnWcXi3MqUe2gMiIq-MqRd6MkPkBLSBFDeBk9XU4dVpEhDuLokR1W0kjeIco-QhE0MK"
+  playgroundUrl = "https://playground.wordpress.net/?blueprint-url=https://neurg.de/demo-blueprint.json"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
 
 [build]
   [build.buildStats]
@@ -17,5 +34,3 @@ title = "Neurg — Das WordPress-Theme für Grüne Verbände"
   [minify.tdewolff]
     [minify.tdewolff.html]
       keepWhitespace = false
-    [minify.tdewolff.css]
-      keepCSS2 = true

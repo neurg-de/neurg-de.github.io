@@ -1,0 +1,40 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Neurg Live-Demo — WordPress-Theme für Grüne Verbände",
+    "description": "Probiere Neurg direkt im Browser aus – ohne Installation, ohne Anmeldung und mit fertigen Beispiel-Gliederungen über mehrere Ebenen."
+  },
+  "landingPage": "/wp-admin/admin.php?page=gk-setup",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "6.9"
+  },
+  "steps": [
+    {
+      "step": "setSiteLanguage",
+      "language": "de_DE"
+    },
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "blogname": "GRÜNE Musterkreis (Live-Demo)",
+        "blogdescription": "Grüne Politik vor Ort – unverbindliche Vorschau",
+        "permalink_structure": "/%postname%/"
+      }
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "url",
+        "url": "https://neurg.de/downloads/neurg-kreisverband.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "login",
+      "username": "admin"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{{ define "main" }}
+{{ $chapters := .Parent.Pages.ByWeight }}
+
+<section class="handbuch-article-wrap">
+    <div class="container handbuch-layout">
+        <aside class="handbuch-sidebar" aria-label="Kapitel im Handbuch">
+            <a href="/handbuch/" class="handbuch-back">&larr; Alle Kapitel &amp; Suche</a>
+            <ol class="handbuch-toc">
+                {{ range $chapters }}
+                <li{{ if eq .Permalink $.Permalink }} class="is-active"{{ end }}>
+                    <a href="{{ .RelPermalink }}"{{ if eq .Permalink $.Permalink }} aria-current="page"{{ end }}>
+                        <span class="toc-num">{{ .Weight }}.</span> {{ .Title }}
+                    </a>
+                </li>
+                {{ end }}
+            </ol>
+        </aside>
+
+        <article class="handbuch-content">
+            <header class="handbuch-article-header">
+                <span class="handbuch-card-step">Kapitel {{ .Weight }} von {{ len $chapters }}</span>
+                <h1>{{ .Title }}</h1>
+                {{ with .Params.summary }}<p class="handbuch-article-lead">{{ . }}</p>{{ end }}
+            </header>
+
+            <div class="prose">
+                {{ .Content }}
+            </div>
+
+            {{ $prev := false }}
+            {{ $next := false }}
+            {{ range $i, $p := $chapters }}
+                {{ if eq $p.Permalink $.Permalink }}
+                    {{ if gt $i 0 }}{{ $prev = index $chapters (sub $i 1) }}{{ end }}
+                    {{ if lt (add $i 1) (len $chapters) }}{{ $next = index $chapters (add $i 1) }}{{ end }}
+                {{ end }}
+            {{ end }}
+            <nav class="handbuch-pager" aria-label="Vorheriges und nächstes Kapitel">
+                {{ with $prev }}
+                <a href="{{ .RelPermalink }}" class="pager-link pager-prev">
+                    <span class="pager-dir">&larr; Vorheriges Kapitel</span>
+                    <strong>{{ .Weight }}. {{ .Title }}</strong>
+                </a>
+                {{ else }}
+                <span></span>
+                {{ end }}
+                {{ with $next }}
+                <a href="{{ .RelPermalink }}" class="pager-link pager-next">
+                    <span class="pager-dir">Nächstes Kapitel &rarr;</span>
+                    <strong>{{ .Weight }}. {{ .Title }}</strong>
+                </a>
+                {{ end }}
+            </nav>
+        </article>
+    </div>
+</section>
+{{ end }}

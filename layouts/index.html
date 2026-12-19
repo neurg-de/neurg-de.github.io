@@ -1,51 +1,24 @@
-<!DOCTYPE html>
-<html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ .Site.Title }}</title>
-    <meta name="description" content="{{ .Site.Params.description }}">
-    <meta property="og:title" content="{{ .Site.Title }}">
-    <meta property="og:description" content="{{ .Site.Params.description }}">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="{{ .Site.BaseURL }}">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌻</text></svg>">
-    {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
-    <link rel="stylesheet" href="{{ $css.RelPermalink }}">
-</head>
-<body>
-
+{{ define "main" }}
 {{ $repo := .Site.Params.githubRepo }}
 {{ $signal := .Site.Params.signalGroup }}
-
-<!-- ── Nav ──────────────────────────────────────────────────────────────── -->
-<nav>
-    <div class="container">
-        <a href="#" class="logo"><img src="/logo.svg" alt="neurg" class="logo-img">neurg</a>
-        <ul class="nav-links">
-            <li><a href="#referenz">Im Einsatz</a></li>
-            <li><a href="#so-gehts">So geht's</a></li>
-            <li><a href="#features">Funktionen</a></li>
-            <li><a href="#kreiskarte">Verbandskarte</a></li>
-            <li><a href="#austausch">Austausch</a></li>
-            <li><a href="{{ $repo }}/releases">Download</a></li>
-        </ul>
-    </div>
-</nav>
+{{ $playground := .Site.Params.playgroundUrl }}
+{{ $ver := .Site.Params.themeVersion }}
 
 <!-- ── Hero ─────────────────────────────────────────────────────────────── -->
 <section class="hero">
     <div class="container hero-layout">
         <div class="hero-text">
-            <h1>Ein Theme. Euer Verband.<br>Alle Untergliederungen.</h1>
-            <p>Neurg bringt euren Grünen Verband und seine Untergliederungen auf eine gemeinsame WordPress-Website. Kreisverband mit Ortsverbänden, Stadtverband mit Stadtteilgruppen oder Bezirksverband mit Kreisverbänden: Ihr wählt die Bezeichnungen und Präfixe im Einrichtungsassistenten.</p>
+            <p class="hero-kicker">Kostenlos &middot; DSGVO-konform &middot; Ohne Technik-Vorwissen</p>
+            <h1>Eine Website für euren Grünen Verband.<br>Vom Ortsverband bis zum Bund.</h1>
+            <p>Egal ob kleiner Ortsverband, Kreisverband, Landesverband oder alle Ebenen zusammen: Ihr startet auf eurer Ebene und fügt jederzeit weitere Untergliederungen hinzu &mdash; so tief ihr möchtet. WordPress öffnen, Theme hochladen, fertig.</p>
             <div class="hero-buttons">
-                <a href="https://gruene-starnberg.de" class="btn btn-primary">Live ansehen: KV Starnberg</a>
-                <a href="{{ $signal }}" class="btn btn-outline">Fragen? Signal-Gruppe</a>
+                <a href="{{ $playground }}" class="btn btn-cta" target="_blank" rel="noopener noreferrer">Jetzt im Browser ausprobieren &rarr;</a>
+                <a href="{{ $repo }}/releases/latest" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Theme herunterladen (.zip)</a>
+                <a href="/handbuch/" class="btn btn-outline">Handbuch lesen</a>
             </div>
-            <p class="hero-download">Für die Administration: <a href="{{ $repo }}/releases/tag/v0.11.1">Version 0.11.1 herunterladen</a></p>
+            <p class="hero-reassure">Keine Anmeldung nötig für die Demo &middot; Automatische 1-Klick-Updates in WordPress &middot; Version {{ $ver }}</p>
         </div>
-        <a href="https://gruene-starnberg.de" class="hero-visual" aria-label="Website des Kreisverbands Starnberg ansehen">
+        <a href="https://gruene-starnberg.de" class="hero-visual" target="_blank" rel="noopener noreferrer" aria-label="Beispiel-Website des Kreisverbands Starnberg ansehen">
             <span class="browser-frame">
                 <span class="browser-bar"><span></span><span></span><span></span><em>gruene-starnberg.de</em></span>
                 <img src="/referenz/starnberg-desktop.jpg" alt="Startseite des Kreisverbands Starnberg mit Neurg: Titel, Ortsverbandssuche und Verbandskarte" width="1600" height="1000">
@@ -57,11 +30,91 @@
     </div>
     <div class="container">
         <div class="badges">
-            <span class="badge">Open Source &amp; kostenlos</span>
-            <span class="badge">Nur ein Theme &mdash; keine Plugins nötig</span>
-            <span class="badge">Optional: Dark Mode</span>
-            <span class="badge">Cookie-Hinweis eingebaut</span>
-            <span class="badge">WordPress 6.4&ndash;6.9</span>
+            <span class="badge">Beliebig viele Ebenen</span>
+            <span class="badge">Keine Extra-Plugins nötig</span>
+            <span class="badge">Kein Programmieren, keine Shortcodes</span>
+            <span class="badge">100&nbsp;% lokale Icons &amp; Schriften (DSGVO)</span>
+            <span class="badge">1-Klick-Updates</span>
+        </div>
+    </div>
+</section>
+
+<!-- ── Keine Angst vor Technik (3-Minuten-Start) ────────────────────────── -->
+<section class="steps" id="so-gehts">
+    <div class="container">
+        <div class="section-intro">
+            <h2>In 3 Schritten zur fertigen Verbands-Website</h2>
+            <p>Neurg ist bewusst so gebaut, dass auch ehrenamtliche Mitglieder ohne Technik-Erfahrung sicher und entspannt damit arbeiten können.</p>
+        </div>
+        <div class="steps-grid">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>WordPress &amp; Theme hochladen</h3>
+                <p>Ladet die Neurg-ZIP-Datei in WordPress unter <strong>Design &rarr; Themes &rarr; Theme hochladen</strong> hoch und klickt auf <strong>Aktivieren</strong>. Neue Updates installiert WordPress danach automatisch per Klick.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Assistent in 3 Minuten ausfüllen</h3>
+                <p>Tragt Namen, E-Mail und eure Verbandsebene ein. Ein Klick auf <strong>„Start-Seiten &amp; Menü automatisch anlegen“</strong> erstellt Startseite, Termine, Mitmachen, Kontakt, Impressum und Datenschutz sofort fertig.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Wie in Word schreiben &mdash; fertig</h3>
+                <p>Beiträge, Termine, Personen und Karten fügt ihr einfach per Mausklick als fertige Bausteine ein. Niemand muss Code tippen oder sich um Plugins kümmern.</p>
+            </div>
+        </div>
+        <p class="steps-note">Noch unsicher? <a href="{{ $playground }}" target="_blank" rel="noopener noreferrer"><strong>Probiert Neurg erst 2 Minuten kostenlos im Browser aus</strong></a> &mdash; ihr könnt dort nichts kaputtmachen.</p>
+    </div>
+</section>
+
+<!-- ── Beliebig viele Ebenen (N-Layer) ──────────────────────────────────── -->
+<section class="layers" id="ebenen">
+    <div class="container">
+        <div class="section-intro">
+            <h2>Ein System für alle Ebenen &mdash; beliebig tief erweiterbar</h2>
+            <p>Startet ganz einfach auf eurer eigenen Ebene. Sobald Untergliederungen dazukommen &mdash; oder ganze Regionen zusammenwachsen &mdash;, hängt ihr einfach neue Ebenen darunter. Ohne Umbau, ohne Grenze nach unten.</p>
+        </div>
+
+        <div class="layers-visual" aria-label="Beispiel einer mehrstufigen Verbandsstruktur">
+            <div class="layer-node layer-node--depth0">
+                <span class="layer-badge">Ebene 1</span>
+                <strong>Landesverband</strong> (oder Bundesverband, Kreisverband, Ortsverband &ndash; ihr startet da, wo ihr seid)
+            </div>
+            <div class="layer-node layer-node--depth1">
+                <span class="layer-badge">Ebene 2</span>
+                <strong>Bezirksverband</strong> &middot; eigene Startseite, eigenes Menü, eigene interaktive Karte
+            </div>
+            <div class="layer-node layer-node--depth2">
+                <span class="layer-badge">Ebene 3</span>
+                <strong>Kreisverband / Stadtverband</strong> &middot; eigene Redaktion, optional mit Teilbaum-Rechten für alle Orte darunter
+            </div>
+            <div class="layer-node layer-node--depth3">
+                <span class="layer-badge">Ebene 4</span>
+                <strong>Ortsverband / Stadtteilgruppe</strong> &middot; eigene Termine, eigenes Team, eigene Beiträge
+            </div>
+            <div class="layer-node layer-node--depth4">
+                <span class="layer-badge">Ebene 5+</span>
+                <strong>Arbeitsgruppe / Basisgruppe / Jugend</strong> &middot; beliebig viele weitere Ebenen jederzeit mit einem Klick ergänzbar
+            </div>
+        </div>
+
+        <div class="feature-category-grid" style="margin-top:2.5rem;">
+            <div class="feature-card">
+                <h4>Immer orientiert dank Pfadleiste</h4>
+                <p>Besucher*innen sehen oben jederzeit, auf welcher Ebene sie sich befinden (z.&nbsp;B. <em>Landesverband &rsaquo; Kreisverband &rsaquo; Ortsverband</em>) und springen mit einem Klick zurück.</p>
+            </div>
+            <div class="feature-card">
+                <h4>Automatische Vererbung</h4>
+                <p>Impressum, Datenschutz, Spendenkonto, Footer-Menü und Social-Media-Links werden automatisch von der nächsthöheren Ebene übernommen, solange eine Untergliederung nichts Eigenes einträgt.</p>
+            </div>
+            <div class="feature-card">
+                <h4>Beiträge &amp; Termine bündeln</h4>
+                <p>Übergeordnete Verbände können per Häkchen automatisch die neuesten Beiträge und Termine ihrer Untergliederungen mitanzeigen &mdash; ordentlich gekennzeichnet mit dem Namen der Gruppe.</p>
+            </div>
+            <div class="feature-card">
+                <h4>Mehrere Personen pro Gruppe</h4>
+                <p>Jedes Mitglied bekommt ein eigenes persönliches WordPress-Konto. Niemand muss Passwörter teilen &mdash; und eine Person kann bei Bedarf auch mehrere Gruppen oder einen ganzen Teilbaum betreuen.</p>
+            </div>
         </div>
     </div>
 </section>
@@ -70,240 +123,55 @@
 <section class="reference" id="referenz">
     <div class="container reference-layout">
         <div class="reference-text">
-            <span class="example-badge">Referenz</span>
-            <h2>Im Einsatz: Kreisverband Starnberg</h2>
-            <p>Hier ist Neurg entstanden und läuft im Alltag eines aktiven Kreisverbands. Eine Installation trägt den Kreisverband und seine Ortsverbände &mdash; jeder Ortsverband pflegt seinen eigenen Bereich.</p>
+            <span class="example-badge">Im echten Einsatz</span>
+            <h2>Erprobt im Alltag: Kreisverband Starnberg</h2>
+            <p>Neurg ist direkt aus der ehrenamtlichen Praxis entstanden und läuft täglich bei aktiven Verbänden. Eine einzige Installation trägt Hauptverband und alle Untergliederungen gemeinsam.</p>
             <ul class="reference-facts">
-                <li><strong>Eine Website</strong> für den Kreis und die Ortsverbände</li>
-                <li><strong>Verbandskarte</strong> mit allen Gemeinden des Landkreises als Einstieg</li>
-                <li><strong>Gebiete ohne Ortsverband</strong> führen zum Mitmachen statt ins Leere</li>
-                <li><strong>Eigene Redaktionen</strong> für Ortsverbände mit getrennten Rechten</li>
+                <li><strong>Eine Website</strong> statt vieler teurer Einzellösungen</li>
+                <li><strong>Interaktive Karte</strong> mit Sofortsuche über alle Ebenen</li>
+                <li><strong>Orte ohne eigene Gruppe</strong> laden freundlich zum Mitmachen ein</li>
+                <li><strong>Sichere Trennung</strong>: Jede Gruppe bearbeitet nur ihre eigenen Inhalte</li>
             </ul>
-            <a href="https://gruene-starnberg.de" class="btn btn-dark">gruene-starnberg.de ansehen &rarr;</a>
+            <a href="https://gruene-starnberg.de" class="btn btn-dark" target="_blank" rel="noopener noreferrer">gruene-starnberg.de ansehen &rarr;</a>
         </div>
-        <a href="https://gruene-starnberg.de" class="reference-visual">
+        <a href="https://gruene-starnberg.de" class="reference-visual" target="_blank" rel="noopener noreferrer">
             <img src="/referenz/starnberg-karte.jpg" alt="Verbandskarte des Kreisverbands Starnberg: Gemeinden mit Ortsverband grün, Gemeinden ohne Ortsverband weiß" width="1600" height="1000" loading="lazy">
         </a>
     </div>
 </section>
 
-<!-- ── So geht's ───────────────────────────────────────────────────────── -->
-<section class="steps" id="so-gehts">
+<!-- ── Funktionen (ohne Fachchinesisch) ─────────────────────────────────── -->
+<section class="features" id="funktionen">
     <div class="container">
-        <h2>So einfach geht's</h2>
-        <div class="steps-grid">
-            <div class="step">
-                <div class="step-number">1</div>
-                <h3>WordPress hosten</h3>
-                <p>Ein WordPress-Hosting bei einem Anbieter eurer Wahl. Eine Installation für den Hauptverband und seine Untergliederungen.</p>
-            </div>
-            <div class="step">
-                <div class="step-number">2</div>
-                <h3>Theme installieren</h3>
-                <p>Neurg hochladen und aktivieren. Der Einrichtungsassistent führt durch die wichtigsten Einstellungen.</p>
-            </div>
-            <div class="step">
-                <div class="step-number">3</div>
-                <h3>Verbandsebenen auswählen</h3>
-                <p>Beide Ebenen im Setup festlegen. Wählt passende Bezeichnungen, eigene Kürzel und das URL-Präfix für neue Untergliederungen.</p>
-            </div>
-            <div class="step">
-                <div class="step-number">4</div>
-                <h3>Untergliederungen anlegen</h3>
-                <p>Eigene Bereiche anlegen und Redaktionszugänge vergeben. Jeder Bereich pflegt seine eigenen Inhalte.</p>
-            </div>
-        </div>
-        <p class="steps-note">Kein Multisite. Keine Plugins. <strong>Nur ein Theme.</strong></p>
-    </div>
-</section>
-
-<!-- ── Problem ──────────────────────────────────────────────────────────── -->
-<section class="problem">
-    <div class="container">
-        <h2>Die Realität in vielen Verbänden</h2>
-        <div class="problem-grid">
-            <div class="problem-card">
-                <div class="icon">&#128176;</div>
-                <h3>Jeder Bereich zahlt einzeln</h3>
-                <p>Hosting, Domain, Theme &mdash; getrennte Websites verursachen eigene Kosten. Mit einer gemeinsamen Installation bündelt ihr den Aufwand.</p>
-            </div>
-            <div class="problem-card">
-                <div class="icon">&#128295;</div>
-                <h3>Technik statt Politik</h3>
-                <p>Updates, Plugins, Sicherheit &mdash; jede Untergliederung muss ihre Website technisch betreuen. Eine gemeinsame Installation macht die Zuständigkeit klar.</p>
-            </div>
-            <div class="problem-card">
-                <div class="icon">&#128566;</div>
-                <h3>Wildwuchs im Auftritt</h3>
-                <p>Veraltete Designs, tote Links, vergessene Seiten. Ein gemeinsames Theme gibt euren Bereichen einen einheitlichen Auftritt.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ── Features ────────────────────────────────────────────────────────── -->
-<section class="features" id="features">
-    <div class="container">
-        <h2>Was Neurg mitbringt</h2>
-        <p class="features-intro">Eigene Inhalte für eure Bereiche, gemeinsame Verwaltung für den ganzen Verband.</p>
-
-        <div class="feature-category">
-            <h3 class="feature-category-title">Passend zu eurer Verbandsart</h3>
-            <div class="feature-category-grid association-examples">
-                <div class="feature-card">
-                    <h4>Kreisverband &rarr; Ortsverbände</h4>
-                    <p>Eine gemeinsame Website für den Kreis und seine lokalen Verbände. Die Verbandskarte zeigt zum Beispiel die Gemeinden.</p>
-                </div>
-                <div class="feature-card">
-                    <h4>Stadtverband &rarr; Stadtteilgruppen</h4>
-                    <p>Ein Auftritt für die Stadt, eigene Inhalte für die Gruppen in den Stadtteilen. Die Karte kann verfügbare Stadtbezirksgrenzen verwenden.</p>
-                </div>
-                <div class="feature-card">
-                    <h4>Bezirksverband &rarr; Kreisverbände</h4>
-                    <p>Ein gemeinsamer Auftritt für den Bezirk mit eigenen Redaktionsbereichen für die Kreise. Die Karte kann Kreise und kreisfreie Städte zeigen.</p>
-                </div>
-                <div class="feature-card">
-                    <h4>Regionsverband &rarr; Ortsverbände</h4>
-                    <p>Eine gemeinsame Website für die Region und ihre lokalen Verbände. Auch Regionalverband, Ortsgruppe oder eigene Bezeichnungen sind auswählbar.</p>
-                </div>
-            </div>
+        <div class="section-intro">
+            <h2>Alles drin, was ein Verband braucht</h2>
+            <p>Ihr müsst keine 15 Zusatz-Plugins zusammensuchen, konfigurieren und aktuell halten. Alles Wichtige ist direkt eingebaut und spricht klares Deutsch.</p>
         </div>
 
-        <!-- Verbandsebenen & Nutzerverwaltung -->
-        <div class="feature-category">
-            <h3 class="feature-category-title">Verbandsebenen &amp; Nutzerverwaltung</h3>
-            <div class="feature-category-grid">
-                <div class="feature-card">
-                    <h4>Alle Untergliederungen unter einem Dach</h4>
-                    <p>Jede Untergliederung kann einen eigenen Bereich mit eigener Startseite, eigenem Team, eigenen Terminen und Beiträgen erhalten &mdash; auf einer einzigen WordPress-Installation.</p>
-                </div>
-                <div class="feature-card">
-                    <h4>Eure Bezeichnungen und Präfixe</h4>
-                    <p>Kreis-, Stadt-, Bezirks- oder Regionsverband: Wählt beide Ebenen unabhängig voneinander oder verwendet eigene Namen. Anzeigepräfixe und das URL-Präfix neuer Untergliederungen sind anpassbar. Bestehende URLs und Kontozuordnungen bleiben erhalten.</p>
-                </div>
-                <div class="feature-card">
-                    <h4>Optimierte Rollenverwaltung</h4>
-                    <p>Redaktionsrollen für den Hauptverband, für einzelne Untergliederungen und für bereichsübergreifende Arbeit. Eingeschränkte Konten bearbeiten nur die für sie freigegebenen Inhalte.</p>
-                </div>
-                <div class="feature-card">
-                    <h4>Schrittweise einführen</h4>
-                    <p>Startet mit dem Hauptverband und ergänzt weitere Bereiche, sobald sie bereit sind. Die Website verwaltet höchstens zwei redaktionelle Ebenen.</p>
-                </div>
+        <div class="feature-category-grid">
+            <div class="feature-card">
+                <h4>Visuelle Bausteine statt Code</h4>
+                <p>8 fertige Blöcke direkt im WordPress-Editor: Karte, Termine, Team, Untergliederungen, Kontaktformular, Newsletter, Spendenbox und Abteilung &mdash; einfach per Klick einfügen.</p>
             </div>
-        </div>
-
-        <!-- Personen & Profile -->
-        <div class="feature-category">
-            <h3 class="feature-category-title">Personen &amp; Profile</h3>
-            <div class="feature-category-grid">
-                <div class="feature-card">
-                    <h4>Eigene Profilseite pro Person</h4>
-                    <p>Jede Person &mdash; Vorstand, Mandatsträger*in, Sprecher*in &mdash; bekommt ein eigenes Profil mit Foto, Position, Funktion und Kontaktdaten.</p>
-                </div>
-                <div class="feature-card">
-                    <h4>Nach Abteilung &amp; Bereich filtern</h4>
-                    <p>Wer gehört zum Vorstand? Wer sitzt im Gemeinderat? Personen lassen sich nach Abteilung und Verbandsbereich filtern und darstellen.</p>
-                </div>
-                <div class="feature-card">
-                    <h4>Teams auf einen Blick</h4>
-                    <p>Shortcodes und Gutenberg-Blöcke für Teamlisten, Raster-Ansichten und Organigramme. Flexibel einsetzbar auf jeder Seite.</p>
-                </div>
+            <div class="feature-card">
+                <h4>Termine &amp; Kalender-Abo</h4>
+                <p>Termine in Sekunden anlegen oder mit einem Klick für den nächsten Stammtisch duplizieren. Besucher*innen speichern Termine direkt im Smartphone-Kalender (iCal &amp; Google Kalender).</p>
             </div>
-        </div>
-
-        <!-- Termine & Kalender -->
-        <div class="feature-category">
-            <h3 class="feature-category-title">Termine &amp; Kalender</h3>
-            <div class="feature-category-grid">
-                <div class="feature-card">
-                    <h4>Eingebautes Terminmanagement</h4>
-                    <p>Eigener Termin-Post-Type mit Datum, Ort und Beschreibung. Kein Plugin, kein externer Dienst.</p>
-                </div>
-                <div class="feature-card">
-                    <h4>iCal-Export &amp; Kalender-Abo</h4>
-                    <p>Termine als iCal-Feed abonnieren oder einzeln herunterladen. Funktioniert mit Apple Kalender, Google Calendar, Outlook.</p>
-                </div>
-                <div class="feature-card">
-                    <h4>Termine pro Bereich oder gemeinsam</h4>
-                    <p>Zeigt Termine eines einzelnen Bereichs oder einen gemeinsamen Kalender. Besucher*innen können nach Untergliederung filtern.</p>
-                </div>
-                <div class="feature-card">
-                    <h4>Termine und Mitmachen im eigenen Bereich</h4>
-                    <p>Jede Untergliederung kann eigene Seiten für Termine und fürs Mitmachen einschalten &mdash; mit eigenem Kontakt, eigenen Social-Links und vergangenen Terminen. Die Einträge erscheinen automatisch im Bereichsmenü, ohne doppelte Menüpunkte.</p>
-                </div>
+            <div class="feature-card">
+                <h4>Personen, Vorstand &amp; Teams</h4>
+                <p>Profile mit Foto (oder automatisch schönen Initialen), Funktion, Wahlkreis und Kontakt. Abteilungen wie Vorstand oder Fraktion einfach anhaken &mdash; sofort sortierbar.</p>
             </div>
-        </div>
-
-        <!-- Eingebaut statt Plugin -->
-        <div class="feature-category">
-            <h3 class="feature-category-title">Eingebaut statt Plugin</h3>
-            <div class="feature-category-grid">
-                <div class="feature-card">
-                    <h4>Kontaktformular</h4>
-                    <p>Spam-geschützt mit Honeypot und Rate-Limiting. Kein Contact Form 7, kein Jetpack &mdash; einfach eingebaut.</p>
-                </div>
-                <div class="feature-card">
-                    <h4>Spenden</h4>
-                    <p>Twingle-Integration, IBAN/BIC-Anzeige, PayPal-Links und Spendenbalken mit Fortschrittsanzeige.</p>
-                </div>
-                <div class="feature-card">
-                    <h4>SEO</h4>
-                    <p>JSON-LD Structured Data, Open Graph, Meta-Beschreibungen, Breadcrumbs, kanonische URLs &mdash; ohne Yoast oder RankMath.</p>
-                </div>
-                <div class="feature-card">
-                    <h4>Social Media</h4>
-                    <p>Profile für Instagram, Facebook, Bluesky, Mastodon, X, TikTok, Threads, YouTube &mdash; für den Hauptverband und seine Untergliederungen.</p>
-                </div>
-                <div class="feature-card">
-                    <h4>Cookie-Banner &amp; DSGVO</h4>
-                    <p>Ein Cookie-Hinweis ist eingebaut; das Theme benötigt selbst keine externen Tracker. Prüft zusätzlich eingebundene Dienste und Plugins für eure konkrete Website.</p>
-                </div>
+            <div class="feature-card">
+                <h4>Interaktive Karte für jede Ebene</h4>
+                <p>Wählt euer Gebiet aus OpenStreetMap (Bundesländer, Bezirke, Landkreise, Gemeinden oder Stadtteile). Mit Suchfeld für alle Untergliederungen auf Handy und PC.</p>
             </div>
-        </div>
-
-        <!-- WordPress pur -->
-        <div class="feature-category">
-            <h3 class="feature-category-title">Das volle WordPress &mdash; ohne Einschränkungen</h3>
-            <div class="feature-category-grid">
-                <div class="feature-card">
-                    <h4>Block-Editor / Gutenberg</h4>
-                    <p>Volle Unterstützung für den WordPress-Block-Editor. Seiten und Beiträge gestalten, wie man es von WordPress kennt.</p>
-                </div>
-                <div class="feature-card">
-                    <h4>20+ Shortcodes</h4>
-                    <p>Tabs, Parallax-Sektionen, Info-Boxen, Icons, Teamlisten, Mandatsanzeigen &mdash; sofort einsetzbar.</p>
-                </div>
-                <div class="feature-card">
-                    <h4>Menüs, Widgets, Mediathek</h4>
-                    <p>Alles, was WordPress von Haus aus bietet, funktioniert. Keine Einschränkungen, keine Custom-Workarounds.</p>
-                </div>
-                <div class="feature-card">
-                    <h4>Custom Widgets</h4>
-                    <p>Social-Media-Links und Teaser-Artikel als fertige Widgets &mdash; einfach in die Sidebar ziehen.</p>
-                </div>
+            <div class="feature-card">
+                <h4>100&nbsp;% DSGVO-freundlich ab Start</h4>
+                <p>Keine Google Fonts, keine externen Icon-CDNs, keine Tracker. Alle Schriften und Symbole kommen direkt von eurem Server. Cookie-Hinweis, Kontaktformular und aktuelle Vorlagen (§&nbsp;5 DDG) sind dabei.</p>
             </div>
-        </div>
-
-        <!-- Design -->
-        <div class="feature-category">
-            <h3 class="feature-category-title">Design &amp; Barrierefreiheit</h3>
-            <div class="feature-category-grid">
-                <div class="feature-card">
-                    <h4>Grüner Styleguide 2024</h4>
-                    <p>Vollständig nach dem offiziellen Styleguide 2024 der Grünen gestaltet. Klee, Tanne, Sand, Sonne &mdash; sofort als Grün erkennbar, auf jedem Gerät.</p>
-                </div>
-                <div class="feature-card">
-                    <h4>Dark Mode (optional)</h4>
-                    <p>Optionaler Dark Mode, der sich an die Systemeinstellung anpasst. Kann pro Installation aktiviert oder deaktiviert werden.</p>
-                </div>
-                <div class="feature-card">
-                    <h4>Responsive &amp; barrierefrei</h4>
-                    <p>Funktioniert auf Desktop, Tablet und Smartphone. Semantisches HTML, sinnvolle Kontraste, keine Layout-Hacks.</p>
-                </div>
-                <div class="feature-card">
-                    <h4>Editor-Styles</h4>
-                    <p>Was im Editor steht, sieht genauso aus wie auf der Website. WYSIWYG &mdash; ohne Überraschungen.</p>
-                </div>
+            <div class="feature-card">
+                <h4>Grünes Design System 2024</h4>
+                <p>Offizielle Farben (Tanne, Klee, Sand, Sonne), hohe Kontraste (WCAG 2.1 AA), volle Tastaturbedienung und automatischer Dark Mode. Sieht auf jedem Handy sofort professionell aus.</p>
             </div>
         </div>
     </div>
@@ -315,45 +183,38 @@
         <div class="kreiskarte-layout">
             <div>
                 <h2>Die Verbandskarte &mdash; euer Gebiet auf einen Blick</h2>
-                <p>Die interaktive SVG-Karte verwendet Verwaltungsgrenzen aus OpenStreetMap. Wählt je nach Verbandsgebiet Gemeinden, Stadtbezirke oder größere Untergebiete und ordnet sie euren Untergliederungen zu.</p>
-                <p>Mehrere geografische Gebiete können auf denselben Verbandsbereich verweisen. Prüft den verfügbaren Zuschnitt in der Vorschau: Verwaltungsgrenzen und Parteigrenzen können voneinander abweichen.</p>
+                <p>Mit wenigen Klicks erstellt Neurg eine gestochen scharfe Karte eures Gebiets aus freien OpenStreetMap-Daten &mdash; egal ob Bundesland, Regierungsbezirk, Landkreis, Großstadt oder Gemeinde.</p>
+                <p>Auf jeder Ebene könnt ihr eine eigene Karte hinterlegen. Gebiete ohne eigenen Verband führen automatisch auf eine freundliche Mitmachen-Seite statt ins Leere.</p>
                 <ul class="kreiskarte-features">
-                    <li>Automatische Kartengenerierung aus OSM-Daten</li>
-                    <li>Gebiete mit lokaler Seite oder gültigem externen Ziel sind anklickbar</li>
-                    <li>Mehrteilige Grenzen und innere Aussparungen bleiben erhalten</li>
-                    <li>Responsive &amp; barrierefrei</li>
-                    <li>Geprüft mit München, Landkreis München, Landkreis Starnberg und Oberbayern</li>
+                    <li>Funktioniert auf Handy (Suchfeld + Listenansicht) und Desktop</li>
+                    <li>Sofortsuche findet auch tieferliegende Untergliederungen</li>
+                    <li>Ein Klick erzeugt fehlende Untergliederungen, Startseiten &amp; Menüs mit</li>
+                    <li>Komplett lokal als schnelles SVG gespeichert</li>
                 </ul>
             </div>
             <div class="kreiskarte-visual">
-                <img src="/kreiskarte-beispiel.png" alt="Verbandskarte am Beispiel des Kreisverbands Starnberg mit Gemeinden und Ortsverbänden" class="kreiskarte-img">
-                <p class="kreiskarte-caption">Verbandskarte im Einsatz: KV Starnberg</p>
+                <img src="/kreiskarte-beispiel.png" alt="Verbandskarte am Beispiel des Kreisverbands Starnberg mit Gemeinden und Ortsverbänden" class="kreiskarte-img" loading="lazy">
+                <p class="kreiskarte-caption">Beispiel einer interaktiven Verbandskarte</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- ── Werbung für Gemeinden ohne OV ─────────────────────────────────── -->
-<section class="werbung">
-    <div class="container">
-        <div class="werbung-layout">
-            <div class="werbung-box">
-                <h3>Beispiel: Gebiet ohne eigenen Verband</h3>
-                <p style="opacity:0.85;margin-top:0.75rem;">Für ein Gebiet ohne eigenen Verband kann die Administration eine Kontaktseite zuordnen. Sie beantwortet zum Beispiel:</p>
-                <ul style="margin-top:1rem;padding-left:1.2rem;opacity:0.85;">
-                    <li>Was machen die Grünen in der Region?</li>
-                    <li>Wie kann ich mitmachen?</li>
-                    <li>Kontakt zum Hauptverband</li>
-                </ul>
-                <p style="opacity:0.85;margin-top:1rem;font-style:italic;">Ohne erreichbares Ziel bleibt das Gebiet als „Im Aufbau“ ohne Link sichtbar.</p>
-            </div>
-            <div>
-                <h2>Wachstum eingebaut</h2>
-                <p>Manche Gebiete haben noch keinen eigenen Verband oder keine lokale Website. Ein passender Kontaktweg hilft Interessierten, die Grünen vor Ort zu erreichen.</p>
-                <p style="margin-top:1rem;">Der eingebaute Werbe-Seitentyp bietet eine Einladung zum Mitmachen und zur Gründung einer lokalen Gruppe. Ob ein Gebiet dorthin verlinkt, entscheidet die Administration in der Kartenkonfiguration.</p>
-                <p style="margin-top:1rem;">So wird die Website nicht nur ein Informationsangebot, sondern ein aktives Werkzeug für Mitgliedergewinnung.</p>
-            </div>
+<!-- ── Handbuch-Teaser ──────────────────────────────────────────────────── -->
+<section class="manual-teaser">
+    <div class="container manual-teaser-layout">
+        <div>
+            <h2>Das Online-Handbuch &mdash; Schritt für Schritt, ohne Fachchinesisch</h2>
+            <p>Vom ersten Login über den ersten Termin bis zur eigenen Untergliederung: Jede Aufgabe ist in 2 Minuten nachvollziehbar erklärt, komplett durchsuchbar und jederzeit griffbereit.</p>
+            <a href="/handbuch/" class="btn btn-dark">Online-Handbuch öffnen &rarr;</a>
         </div>
+        <ul class="manual-quick-list">
+            <li><a href="/handbuch/schnellstart/">1. Schnellstart in 5 Minuten &rarr;</a></li>
+            <li><a href="/handbuch/inhalte/">2. Beiträge, Seiten &amp; Termine erstellen &rarr;</a></li>
+            <li><a href="/handbuch/personen/">3. Vorstand &amp; Personen pflegen &rarr;</a></li>
+            <li><a href="/handbuch/ebenen/">4. Beliebig viele Ebenen &amp; Untergliederungen &rarr;</a></li>
+            <li><a href="/handbuch/zugaenge/">5. Mitarbeitende &amp; Zugänge vergeben &rarr;</a></li>
+        </ul>
     </div>
 </section>
 
@@ -361,146 +222,92 @@
 <section class="community" id="austausch">
     <div class="container community-layout">
         <div>
-            <h2>Ihr seid nicht allein mit eurer Website</h2>
-            <p>In der Signal-Gruppe tauschen sich Grüne Verbände aus, die Neurg nutzen oder darüber nachdenken &mdash; Vorstand, Geschäftsstelle, Redaktion und Administration.</p>
-            <a href="{{ $signal }}" class="btn btn-primary">Signal-Gruppe beitreten</a>
-            <p class="community-note">Bitte keine Zugangsdaten in die Gruppe posten. Bestätigte Fehler gerne zusätzlich auf <a href="{{ $repo }}/issues">GitHub</a> melden.</p>
+            <h2>Ihr seid nicht allein</h2>
+            <p>In unserer freundlichen Signal-Gruppe helfen sich Grüne Verbände gegenseitig &mdash; von Vorständen über Geschäftsstellen bis zu Menschen, die zum ersten Mal eine Website betreuen.</p>
+            <a href="{{ $signal }}" class="btn btn-cta" target="_blank" rel="noopener noreferrer">Signal-Gruppe beitreten</a>
+            <p class="community-note">Kein GitHub-Konto nötig. Bitte keine Passwörter in die Gruppe schreiben.</p>
         </div>
         <ul class="community-list">
-            <li><strong>Fragen stellen</strong> &mdash; ohne GitHub-Konto</li>
-            <li><strong>Erfahrungen teilen</strong> &mdash; Einrichtung, Umstieg, Redaktionsalltag</li>
+            <li><strong>Jede Frage ist willkommen</strong> &mdash; auch absolute Einsteigerfragen</li>
+            <li><strong>Erfahrungen teilen</strong> &mdash; Einrichtung, Umstieg &amp; Redaktionsalltag</li>
             <li><strong>Wünsche einbringen</strong> &mdash; was euer Verband als Nächstes braucht</li>
             <li><strong>Neue Versionen</strong> &mdash; als Erste davon erfahren</li>
         </ul>
     </div>
 </section>
 
-<!-- ── Bedenken ─────────────────────────────────────────────────────────── -->
-<section class="concerns">
+<!-- ── Häufige Fragen ───────────────────────────────────────────────────── -->
+<section class="concerns" id="faq">
     <div class="container">
-        <h2>Wir kennen die Bedenken</h2>
+        <h2>Häufige Fragen &mdash; einfach erklärt</h2>
         <div class="concerns-grid">
             <div class="concern">
-                <div class="question">&laquo;Welche Verbandsebenen sind möglich?&raquo;</div>
-                <p>Ein Hauptverband und seine Untergliederungen, höchstens zwei redaktionelle Ebenen. Zum Beispiel Kreisverband mit Ortsverbänden, Stadtverband mit Stadtteilgruppen oder Bezirksverband mit Kreisverbänden. Die Bezeichnungen wählt ihr verpflichtend im Setup.</p>
+                <div class="question">&laquo;Ich habe Angst, etwas kaputt zu machen. Schaffe ich das trotzdem?&raquo;</div>
+                <p>Ja! Startseiten sind automatisch vor versehentlichem Löschen geschützt, beim Zurücksetzen gibt es eine Sicherheitsabfrage, und WordPress speichert ältere Versionen jedes Textes automatisch mit. Außerdem hilft das <a href="/handbuch/">Schritt-für-Schritt-Handbuch</a>.</p>
             </div>
             <div class="concern">
-                <div class="question">&laquo;Ist das nicht super kompliziert?&raquo;</div>
-                <p>Es ist ein WordPress-Theme. Die Administration richtet die Bereiche ein; deren Redaktion pflegt Inhalte mit den vertrauten WordPress-Werkzeugen.</p>
+                <div class="question">&laquo;Wie viele Verbandsebenen werden unterstützt?&raquo;</div>
+                <p>Beliebig viele! Ob nur ein einzelner Ortsverband, ein Kreisverband mit Ortsverbänden oder ein ganzer Landesverband über Bezirk, Kreis und Ort bis zur Arbeitsgruppe &mdash; ihr könnt jederzeit neue Untergliederungen unterhalb jeder Ebene hinzufügen.</p>
             </div>
             <div class="concern">
-                <div class="question">&laquo;Behalten die Untergliederungen ihren eigenen Bereich?&raquo;</div>
-                <p>Jede Untergliederung kann eine eigene Startseite, ein eigenes Team, eigene Termine und Beiträge pflegen. Hosting und WordPress-Wartung werden gemeinsam organisiert.</p>
+                <div class="question">&laquo;Wie installieren wir Neurg und wie kommen Updates?&raquo;</div>
+                <p>Einfach die ZIP-Datei in WordPress unter <em>Design &rarr; Themes &rarr; Theme hochladen</em> einspielen und aktivieren. Ab dann meldet WordPress neue Versionen automatisch im Dashboard &mdash; ein Klick auf „Aktualisieren“ genügt. Zusätzlich erzeugen wir ein separates WordPress.org-Paket aus Theme + Begleit-Plugin.</p>
             </div>
             <div class="concern">
-                <div class="question">&laquo;Was kostet das?&raquo;</div>
-                <p>Das Theme ist Open Source und kostenlos. Ihr braucht ein WordPress-Hosting für die gemeinsame Installation. Für das Theme fallen keine Lizenzgebühren an.</p>
+                <div class="question">&laquo;Was kostet Neurg?&raquo;</div>
+                <p>Neurg ist zu 100&nbsp;% kostenlos und Open Source (GPLv2+). Ihr bezahlt nur euer eigenes normales WordPress-Hosting (meist wenige Euro im Monat für den gesamten Verband gemeinsam).</p>
             </div>
             <div class="concern">
-                <div class="question">&laquo;Ist das DSGVO-konform?&raquo;</div>
-                <p>Das Theme enthält einen Cookie-Hinweis und benötigt selbst keine externen Tracker. Prüft die konkrete Website und alle eingebundenen Dienste vor der Veröffentlichung.</p>
+                <div class="question">&laquo;Ist das wirklich DSGVO-konform?&raquo;</div>
+                <p>Ja: Neurg lädt von sich aus keine externen Schriften, keine Icon-CDNs und keine Tracker. Ein Cookie-Hinweis, ein datensparsames Kontaktformular und aktuelle Vorlagen für Impressum (§&nbsp;5 DDG) &amp; Datenschutz sind direkt eingebaut.</p>
             </div>
             <div class="concern">
-                <div class="question">&laquo;Wer wartet das?&raquo;</div>
-                <p>Die zuständige Administration kümmert sich um WordPress, Theme-Updates, Backups und Hosting. Die Untergliederungen pflegen ihre Inhalte mit getrennten Redaktionsrechten.</p>
-            </div>
-            <div class="concern">
-                <div class="question">&laquo;Brauchen wir eine Agentur dafür?&raquo;</div>
-                <p>Für die Einrichtung braucht ihr Kenntnisse in WordPress-Hosting und Administration. Der Einrichtungsassistent führt durch die Verbandsdaten, Ebenen und Pflichtseiten.</p>
-            </div>
-            <div class="concern">
-                <div class="question">&laquo;Wir haben schon eine Website. Lohnt sich der Umstieg?&raquo;</div>
-                <p>Beiträge, Seiten und Medien bleiben bei einem Theme-Wechsel in WordPress erhalten. Theme-eigene Elemente und getrennte Websites der Untergliederungen übernehmt ihr schrittweise. Erfahrungen dazu teilen Verbände in der <a href="{{ $signal }}">Signal-Gruppe</a>.</p>
-            </div>
-            <div class="concern">
-                <div class="question">&laquo;Wo bekommen wir Hilfe?&raquo;</div>
-                <p>In der <a href="{{ $signal }}">Signal-Gruppe</a> beantworten Verbände und Entwicklung Fragen. Fehler könnt ihr zusätzlich auf <a href="{{ $repo }}/issues">GitHub</a> melden.</p>
-            </div>
-            <div class="concern">
-                <div class="question">&laquo;Warum heißt das Repository weiterhin kreisverband?&raquo;</div>
-                <p>Neurg begann als Theme für Kreisverbände. Das GitHub-Repository <a href="{{ $repo }}">kreisverband</a> und das Theme-Paket <code>neurg-kreisverband</code> behalten ihre historischen Namen. Die Bezeichnungen eurer beiden Ebenen sind konfigurierbar.</p>
+                <div class="question">&laquo;Können mehrere Personen aus einem Ortsverband mitschreiben?&raquo;</div>
+                <p>Ja! Jede Person bekommt ein eigenes WordPress-Konto mit persönlichem Passwort und wird einer oder mehreren Gliederungen zugeordnet &mdash; bei Bedarf auch inklusive aller Untergliederungen darunter.</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- ── Trust ────────────────────────────────────────────────────────────── -->
-<section class="trust" id="erprobt">
-    <div class="container">
-        <h2>Erprobt, nicht theoretisch</h2>
-        <div class="trust-cards">
-            <div class="trust-card">
-                <div class="location">Aus der Praxis</div>
-                <p>Im produktiven Einsatz beim KV Starnberg, im Alltag eines aktiven Kreisverbands mit mehreren Ortsverbänden erprobt. Hier entstand das Theme.</p>
-            </div>
-            <div class="trust-card">
-                <div class="location">Erfahrungen aus KV München</div>
-                <p>Viele Funktionen basieren auf Erfahrungen aus der Verbandsarbeit. Neue Gebietseinteilungen und Redaktionsabläufe werden vor dem Einsatz geprüft.</p>
-            </div>
-            <div class="trust-card">
-                <div class="location">Open Source auf GitHub</div>
-                <p>Der gesamte Code ist einsehbar. Keine Black Box, kein Vendor-Lock-in. GPLv2+ &mdash; euer Theme gehört euch.</p>
-            </div>
-        </div>
-        <p class="trust-join">Euer Verband nutzt Neurg? <a href="{{ $signal }}">Meldet euch in der Signal-Gruppe</a> &mdash; wir nehmen euch gerne als Beispiel auf.</p>
-    </div>
-</section>
-
-<!-- ── Tech ─────────────────────────────────────────────────────────────── -->
+<!-- ── Für Technik-Interessierte (eingeklappt) ──────────────────────────── -->
 <section class="tech">
     <div class="container">
-        <h2>Unter der Haube</h2>
-        <ul class="tech-list">
-            <li>WordPress 6.4&ndash;6.9</li>
-            <li>PHP 8.1+</li>
-            <li>Null Plugin-Abhängigkeiten</li>
-            <li>Grünes Design System 2024</li>
-            <li>SEO (JSON-LD, Open Graph)</li>
-            <li>iCal-Feed &amp; Export</li>
-            <li>Twingle &amp; PayPal</li>
-            <li>Kontaktformular</li>
-            <li>OpenStreetMap-Verbandskarte</li>
-            <li>20+ Shortcodes</li>
-            <li>Gutenberg-Blöcke</li>
-            <li>Custom Post Types</li>
-            <li>Getrennte Redaktionsrollen</li>
-            <li>Einrichtungsassistent</li>
-            <li>GitHub Actions CI/CD</li>
-            <li>PHPUnit-Tests</li>
-            <li>GPLv2+</li>
-        </ul>
+        <details class="tech-details">
+            <summary>Für Technik-Interessierte &amp; Administrator*innen (Spezifikationen &amp; GitHub)</summary>
+            <div class="tech-details-body">
+                <p>Sauberer, getesteter WordPress-Code ohne Drittanbieter-Bloat. Vollständig rückwärtskompatibel mit bestehenden Installationen.</p>
+                <ul class="tech-list">
+                    <li>WordPress 6.4&ndash;6.9 &amp; PHP 8.1&ndash;8.4</li>
+                    <li>0 externe CDN-Requests (lokale SVGs &amp; PT Sans)</li>
+                    <li>Beliebig tiefe <code>gk_zuordnung</code>-Hierarchie mit Zyklusschutz</li>
+                    <li>8 servergerenderte Gutenberg-Blöcke (Kategorie „Verband“)</li>
+                    <li>Eingebauter WordPress-Updater (<code>Update URI</code>)</li>
+                    <li>WordPress.org Split-Build (<code>make wporg-dist</code>)</li>
+                    <li>Strikte Mandantentrennung (Classic, REST, Medien, Menüs)</li>
+                    <li>Automatisierte PHPUnit-, PHPCS/WPCS- &amp; JS-Tests</li>
+                    <li>JSON-LD, Open Graph, iCal-Feeds &amp; OSM-Kartengenerator</li>
+                    <li>Open Source unter GPL-2.0-or-later</li>
+                </ul>
+                <p style="margin-top:1.25rem;">
+                    <a href="{{ $repo }}" target="_blank" rel="noopener noreferrer">Quellcode auf GitHub ansehen &rarr;</a>
+                    &nbsp;&middot;&nbsp;
+                    <a href="{{ $repo }}/releases" target="_blank" rel="noopener noreferrer">Alle Releases &amp; SHA256SUMS</a>
+                </p>
+            </div>
+        </details>
     </div>
 </section>
 
 <!-- ── CTA ──────────────────────────────────────────────────────────────── -->
 <section class="cta">
     <div class="container">
-        <h2>Bereit für einen einheitlichen Webauftritt?</h2>
-        <p>WordPress hosten, Theme installieren, Verbandsebenen auswählen und Untergliederungen anlegen.</p>
+        <h2>Lust, es direkt auszuprobieren?</h2>
+        <p>Startet in 10 Sekunden die unverbindliche Live-Demo im Browser oder ladet Neurg kostenlos für euer WordPress herunter.</p>
         <div class="cta-buttons">
-            <a href="{{ $repo }}/releases" class="btn btn-primary">Aktuelle Version herunterladen</a>
-            <a href="{{ $signal }}" class="btn btn-outline">Erst Fragen stellen: Signal-Gruppe</a>
-            <a href="{{ $repo }}" class="btn btn-outline">Code auf GitHub</a>
+            <a href="{{ $playground }}" class="btn btn-cta" target="_blank" rel="noopener noreferrer">Im Browser ausprobieren &rarr;</a>
+            <a href="{{ $repo }}/releases/latest" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Kostenlos herunterladen (.zip)</a>
+            <a href="/handbuch/" class="btn btn-outline">Handbuch öffnen</a>
         </div>
     </div>
 </section>
-
-<!-- ── Footer ──────────────────────────────────────────────────────────── -->
-<footer>
-    <div class="container footer-grid">
-        <div class="footer-left">
-            <p class="footer-brand">neurg</p>
-            <p class="footer-credit">Ein Open-Source-Projekt von Severin Kistner</p>
-        </div>
-        <div class="footer-right">
-            <a href="{{ $repo }}">GitHub</a>
-            <a href="{{ $signal }}">Signal-Gruppe</a>
-            <a href="{{ $repo }}/releases">Releases</a>
-            <a href="{{ $repo }}/releases/tag/v0.11.1">Änderungen in 0.11.1</a>
-            <a href="{{ $repo }}/blob/main/LICENSE">Lizenz (GPLv2+)</a>
-        </div>
-    </div>
-</footer>
-
-</body>
-</html>
+{{ end }}
