@@ -11,7 +11,7 @@ disableKinds = ["taxonomy", "term"]
 
 [params]
   description = "Ein kostenloses, DSGVO-konformes WordPress-Theme für Grüne Verbände auf allen Ebenen – vom Ortsverband bis zum Bundesverband, mit beliebig vielen Untergliederungen und ganz ohne Technik-Vorwissen."
-  themeVersion = "0.12.0"
+  themeVersion = "0.12.1"
   githubRepo = "https://github.com/neurg-de/kreisverband"
   signalGroup = "https://signal.group/#CjQKIEnWcXi3MqUe2gMiIq-MqRd6MkPkBLSBFDeBk9XU4dVpEhDuLokR1W0kjeIco-QhE0MK"
   playgroundUrl = "https://playground.wordpress.net/?blueprint-url=https://neurg.de/demo-blueprint.json"

@@ -10,7 +10,7 @@ Gerade ehrenamtliche Verbände möchten rechtlich auf der sicheren Seite sein, o
 ## Was Neurg ab Werk für den Datenschutz tut
 
 - **Keine externen Schriften oder Icon-CDNs:** Weder Google Fonts noch Cloudflare-CDNs oder fremde Schrift-Server werden geladen. Alle Symbole (Social Media, Kalender, Kontakt) sind direkt als schlanke lokale SVGs eingebaut; die Textschrift (*PT Sans*) liegt lokal auf eurem eigenen Server.
-- **Eigene Grüne Hausschrift (optional):** Wenn euer Verband eine Lizenz für *GrueneTypeNeue* besitzt, kannst du die lokale `.woff2`-Datei im WordPress-Customizer unter **Design → Customizer → Schriftart (Lokal)** direkt von eurer eigenen Domain einbinden — weiterhin komplett ohne Fremdserver.
+- **Grüne Hausschrift lokal eingebunden:** Die offizielle Parteischrift *GrueneTypeNeue* (sowie *PT Sans*) ist direkt im Theme als lokale Datei hinterlegt – sie wird vom eigenen Server ausgeliefert, komplett ohne Anfragen an externe Server. Optional lässt sich unter **Design → Customizer → Theme-Einstellungen** auch eine andere lokale Schriftdatei angeben.
 - **Eingebauter Cookie-Hinweis:** Informiert Besucher*innen transparent, dass ausschließlich technisch notwendige Cookies verwendet werden — kein nerviges Tracking-Banner.
 - **OpenStreetMap statt Google Maps:** Ortslinks bei Terminen führen standardmäßig auf das datenschutzfreundliche OpenStreetMap.
 
