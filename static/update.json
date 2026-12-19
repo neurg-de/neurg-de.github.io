@@ -1,7 +1,7 @@
 {
-  "version": "0.12.1",
+  "version": "0.12.2",
   "requires": "6.4",
   "requires_php": "8.1",
-  "url": "https://github.com/neurg-de/kreisverband/releases/tag/v0.12.1",
-  "package": "https://github.com/neurg-de/kreisverband/releases/download/v0.12.1/neurg-kreisverband-0.12.1.zip"
+  "url": "https://github.com/neurg-de/kreisverband/releases/tag/v0.12.2",
+  "package": "https://github.com/neurg-de/kreisverband/releases/download/v0.12.2/neurg-kreisverband-0.12.2.zip"
 }
