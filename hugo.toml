@@ -14,7 +14,7 @@ disableKinds = ["taxonomy", "term"]
   themeVersion = "0.12.1"
   githubRepo = "https://github.com/neurg-de/kreisverband"
   signalGroup = "https://signal.group/#CjQKIEnWcXi3MqUe2gMiIq-MqRd6MkPkBLSBFDeBk9XU4dVpEhDuLokR1W0kjeIco-QhE0MK"
-  playgroundUrl = "https://playground.wordpress.net/?blueprint-url=https://neurg.de/demo-blueprint.json"
+  playgroundUrl = "https://playground.wordpress.net/?blueprint-url=https%3A%2F%2Fneurg.de%2Fdemo-blueprint.json%3Fv%3D0.12.1"
 
 [markup]
   [markup.goldmark]
